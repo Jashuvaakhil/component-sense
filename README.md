@@ -75,6 +75,4 @@ c:\component sense\
 └── README.md           # Project documentation
 ```
 
-## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
