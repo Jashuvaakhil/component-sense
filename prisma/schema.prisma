@@ -1,0 +1,58 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String    @id @default(uuid())
+  name     String
+  projects Project[]
+}
+
+model Project {
+  id              String           @id @default(uuid())
+  name            String
+  description     String
+  userId          String?
+  user            User?            @relation(fields: [userId], references: [id])
+  keywords        Keyword[]
+  recommendations Recommendation[]
+  createdAt       DateTime         @default(now())
+}
+
+model Keyword {
+  id        String    @id @default(uuid())
+  text      String
+  projectId String
+  project   Project   @relation(fields: [projectId], references: [id])
+}
+
+model Component {
+  id              String           @id @default(uuid())
+  name            String
+  type            String           // e.g., "Microcontroller", "Sensor"
+  priceRange      String           // "Budget", "Standard", "Best"
+  specs           String?          // JSON or text description of specs
+  cost            Float
+  recommendations Recommendation[]
+  
+  // For keyword matching (simplified)
+  tags            String?          // Comma separated tags for matching
+}
+
+model Recommendation {
+  id            String    @id @default(uuid())
+  projectId     String
+  project       Project   @relation(fields: [projectId], references: [id])
+  componentId   String
+  component     Component @relation(fields: [componentId], references: [id])
+  qualityType   String    // "Budget", "Standard", "Best"
+  estimatedCost Float
+}
